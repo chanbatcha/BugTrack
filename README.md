@@ -191,22 +191,22 @@ Both frontend and backend terminals should remain running while using the applic
 
 ## API Endpoints
 
-| Method | Endpoint             | Purpose                            |
-| ------ | -------------------- | ---------------------------------- |
-| POST   | `/api/auth/register` | Register a user                    |
-| POST   | `/api/auth/login`    | Authenticate and receive a JWT     |
-| GET    | `/api/auth/me`       | Get the current user               |
-| GET    | `/api/auth/users`    | Get users for assignee lists       |
-| POST   | `/api/bugs`          | Create a bug                       |
-| GET    | `/api/bugs`          | List and filter bugs               |
-| GET    | `/api/bugs/stats`    | Dashboard statistics               |
-| GET    | `/api/bugs/my-tasks` | Tasks assigned to the current user |
-| GET    | `/api/bugs/:id`      | Get bug details                    |
+| Method | Endpoint                 | Purpose                                |
+| ------ | ------------------------ | -------------------------------------- |
+| POST   | `/api/auth/register`     | Register a user                        |
+| POST   | `/api/auth/login`        | Authenticate and receive a JWT         |
+| GET    | `/api/auth/me`           | Get the current user                   |
+| GET    | `/api/auth/users`        | Get users for assignee lists           |
+| POST   | `/api/bugs`              | Create a bug                           |
+| GET    | `/api/bugs`              | List and filter bugs                   |
+| GET    | `/api/bugs/stats`        | Dashboard statistics                   |
+| GET    | `/api/bugs/my-tasks`     | Tasks assigned to the current user     |
+| GET    | `/api/bugs/:id`          | Get bug details                        |
 | GET    | `/api/bugs/:id/activity` | Get authenticated bug activity history |
 | GET    | `/api/bugs/:id/comments` | Get comments for a bug (authenticated) |
 | POST   | `/api/bugs/:id/comments` | Add a comment to a bug (authenticated) |
-| PUT    | `/api/bugs/:id`      | Update a bug                       |
-| DELETE | `/api/bugs/:id`      | Delete a bug (Admin only)          |
+| PUT    | `/api/bugs/:id`          | Update a bug                           |
+| DELETE | `/api/bugs/:id`          | Delete a bug (Admin only)              |
 
 ## Screenshots
 
