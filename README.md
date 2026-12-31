@@ -1,29 +1,44 @@
 # BugTracker
 
-BugTracker is a MERN-stack bug tracking and issue management application. It provides authentication, role-based access, bug CRUD operations, filtering, dashboard statistics, and assigned-task management.
+BugTracker is a MERN-stack bug tracking and issue management application. It helps teams manage bugs, assign tasks, track progress, collaborate through comments, and monitor activity history.
 
 ## Features
 
 - JWT authentication and persistent login
-- Admin, Developer, and Tester roles
-- Create, read, update, and delete bugs
+- Role-based access with Admin, Developer, and Tester roles
+- Create, view, update, and delete bugs
 - Admin-only bug deletion
-- Status and priority tracking
+- Bug assignment and reassignment
+- Status tracking: Open, In Progress, Resolved, and Closed
+- Priority tracking: Low, Medium, High, and Critical
 - Search and filtering by status, priority, category, and assignee
-- MongoDB-backed dashboard statistics
+- Dashboard statistics
 - Personal assigned-task list
 - Bug comments and discussion
-- Activity history for bug creation, status and priority changes, and assignment updates
+- Activity history for bug creation and updates to title, description, category, status, priority, and assignment
+- Authenticated activity history with user information and timestamps
 - Responsive desktop, tablet, and mobile interface
 
 ## Technology Stack
 
-- React, Vite, React Router, Axios, Context API
-- Custom responsive CSS
-- Node.js and Express.js
-- MongoDB and Mongoose
-- JWT and bcryptjs
+**Frontend**
+
+- React
+- Vite
+- React Router
+- Axios
+- Context API
+- Custom CSS
 - Lucide React
+
+**Backend**
+
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JWT
+- bcryptjs
 
 ## Project Structure
 
@@ -47,6 +62,7 @@ BugTrack/
 │   ├── models/
 │   ├── routes/
 │   ├── seed/
+│   ├── test/
 │   ├── server.js
 │   └── .env.example
 ├── package.json
@@ -56,12 +72,12 @@ BugTrack/
 
 ## Prerequisites
 
-Before running the application, install:
+Install the following before running the application:
 
 - Node.js 18 or newer
 - npm
 - MongoDB Community Server
-- MongoDB Compass
+- MongoDB Compass (optional, for database management)
 
 ## Installation
 
@@ -94,9 +110,9 @@ BugTracker uses a local MongoDB database.
 
 ### Step 1: Start MongoDB
 
-Make sure MongoDB Community Server is installed and running on your system.
+Make sure MongoDB Community Server is installed and running.
 
-The default local MongoDB connection address is:
+Default MongoDB connection:
 
 ```text
 mongodb://127.0.0.1:27017
@@ -105,16 +121,15 @@ mongodb://127.0.0.1:27017
 ### Step 2: Connect using MongoDB Compass
 
 1. Open MongoDB Compass.
-2. Enter the following connection string:
+2. Enter the connection string:
 
 ```text
 mongodb://127.0.0.1:27017
 ```
 
 3. Click Connect.
-4. Once connected, MongoDB Compass can be used to view and manage your BugTracker data.
 
-The application uses the database named `bugtrack`. Its collections are created automatically when application data is inserted.
+The application uses a database named `bugtrack`. Collections are created automatically when application data is inserted.
 
 ### Step 3: Configure Backend Environment Variables
 
@@ -127,6 +142,8 @@ JWT_SECRET=replace_with_a_long_random_secret
 CLIENT_URL=http://localhost:5173
 ```
 
+Use a strong, private JWT secret.
+
 ### Step 4: Configure Frontend Environment Variables
 
 Copy `client/.env.example` to `client/.env` and configure:
@@ -135,21 +152,25 @@ Copy `client/.env.example` to `client/.env` and configure:
 VITE_API_URL=http://localhost:5000/api
 ```
 
-Make sure both `.env` files are excluded from Git using `.gitignore`.
+Make sure `.env` files are excluded from Git using `.gitignore`. Never commit actual secrets or credentials.
 
 ## Optional Database Seed
 
-To insert sample users and bug records into the database, run this command from the root folder:
+To insert sample users and bug records, run this command from the root folder:
 
 ```bash
 npm --prefix server run seed
 ```
 
-The seed script uses upsert behavior for users and only inserts sample bugs when the Bug collection is empty. It will not intentionally duplicate the sample records.
+The seed script uses upsert behavior for users and inserts sample bugs only when the Bug collection is empty.
 
-## Sample Login Credentials
+### Sample Login Credentials
 
-All seeded users use the password `Password123!`.
+All seeded users use the password:
+
+```text
+Password123!
+```
 
 | Role      | Email               |
 | --------- | ------------------- |
@@ -161,9 +182,9 @@ All seeded users use the password `Password123!`.
 
 **Note:** Run the optional database seed command to create these demo accounts.
 
-## Running the Application in VS Code
+## Running the Application
 
-Make sure the local MongoDB server is running before starting BugTracker.
+Make sure MongoDB Community Server is running before starting BugTracker.
 
 ### Start the Backend
 
@@ -173,7 +194,11 @@ Open the first terminal in the root `BugTrack` folder:
 npm run server
 ```
 
-Backend URL: http://localhost:5000
+Backend URL:
+
+```text
+http://localhost:5000
+```
 
 ### Start the Frontend
 
@@ -183,13 +208,19 @@ Open a second terminal in the root `BugTrack` folder:
 npm run dev
 ```
 
-Frontend URL: http://localhost:5173
+Frontend URL:
 
-Open the frontend URL in your browser to access BugTracker.
+```text
+http://localhost:5173
+```
+
+Open the frontend URL in your browser.
 
 Both frontend and backend terminals should remain running while using the application.
 
 ## API Endpoints
+
+All bug endpoints require authentication unless otherwise specified.
 
 | Method | Endpoint                 | Purpose                                |
 | ------ | ------------------------ | -------------------------------------- |
@@ -203,24 +234,33 @@ Both frontend and backend terminals should remain running while using the applic
 | GET    | `/api/bugs/my-tasks`     | Tasks assigned to the current user     |
 | GET    | `/api/bugs/:id`          | Get bug details                        |
 | GET    | `/api/bugs/:id/activity` | Get authenticated bug activity history |
-| GET    | `/api/bugs/:id/comments` | Get comments for a bug (authenticated) |
-| POST   | `/api/bugs/:id/comments` | Add a comment to a bug (authenticated) |
+| GET    | `/api/bugs/:id/comments` | Get comments for a bug                 |
+| POST   | `/api/bugs/:id/comments` | Add a comment to a bug                 |
 | PUT    | `/api/bugs/:id`          | Update a bug                           |
 | DELETE | `/api/bugs/:id`          | Delete a bug (Admin only)              |
 
-## Screenshots
+## Testing
 
-Place application screenshots in the `screenshots/` folder:
+Run the Activity History backend tests using Node.js:
 
-- Dashboard: `screenshots/dashboard.png`
-- Bug List: `screenshots/bugs.png`
-- Bug Details: `screenshots/details.png`
+```bash
+node --test server/test/activityHistory.test.js
+```
+
+The tests cover activity recording, field changes, assignment changes, retrieval, and authentication protection.
 
 ## Future Enhancements
 
-- Comments and attachments
+- File attachments for bug reports
 - Email notifications
-- Audit history
 - Advanced reporting and analytics
 - Kanban board view
 - Password reset and account verification
+
+## Repository
+
+GitHub: https://github.com/chanbatcha/BugTrack
+
+---
+
+**Developed by Chan Batcha**
