@@ -149,13 +149,13 @@ The seed script uses upsert behavior for users and only inserts sample bugs when
 
 All seeded users use the password `Password123!`.
 
-| Role      | Email               |
-| --------- | ------------------- |
-| Admin     | admin@bugtrack.com  |
-| Developer | alex@bugtrack.com   |
-| Developer | sam@bugtrack.com    |
-| Tester    | taylor@bugtrack.com |
-| Tester    | jordan@bugtrack.com |
+| Role | Email |
+|---|---|
+| Admin | admin@bugtrack.com |
+| Developer | alex@bugtrack.com |
+| Developer | sam@bugtrack.com |
+| Tester | taylor@bugtrack.com |
+| Tester | jordan@bugtrack.com |
 
 **Note:** Run the optional database seed command to create these demo accounts.
 
@@ -189,19 +189,19 @@ Both frontend and backend terminals should remain running while using the applic
 
 ## API Endpoints
 
-| Method | Endpoint             | Purpose                            |
-| ------ | -------------------- | ---------------------------------- |
-| POST   | `/api/auth/register` | Register a user                    |
-| POST   | `/api/auth/login`    | Authenticate and receive a JWT     |
-| GET    | `/api/auth/me`       | Get the current user               |
-| GET    | `/api/auth/users`    | Get users for assignee lists       |
-| POST   | `/api/bugs`          | Create a bug                       |
-| GET    | `/api/bugs`          | List and filter bugs               |
-| GET    | `/api/bugs/stats`    | Dashboard statistics               |
-| GET    | `/api/bugs/my-tasks` | Tasks assigned to the current user |
-| GET    | `/api/bugs/:id`      | Get bug details                    |
-| PUT    | `/api/bugs/:id`      | Update a bug                       |
-| DELETE | `/api/bugs/:id`      | Delete a bug (Admin only)          |
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/auth/register` | Register a user |
+| POST | `/api/auth/login` | Authenticate and receive a JWT |
+| GET | `/api/auth/me` | Get the current user |
+| GET | `/api/auth/users` | Get users for assignee lists |
+| POST | `/api/bugs` | Create a bug |
+| GET | `/api/bugs` | List and filter bugs |
+| GET | `/api/bugs/stats` | Dashboard statistics |
+| GET | `/api/bugs/my-tasks` | Tasks assigned to the current user |
+| GET | `/api/bugs/:id` | Get bug details |
+| PUT | `/api/bugs/:id` | Update a bug |
+| DELETE | `/api/bugs/:id` | Delete a bug (Admin only) |
 
 ## Screenshots
 
