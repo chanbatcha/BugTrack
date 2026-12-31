@@ -249,6 +249,44 @@ node --test server/test/activityHistory.test.js
 
 The tests cover activity recording, field changes, assignment changes, retrieval, and authentication protection.
 
+## AI Development Experience – Code0
+
+Code0 VS Code Extension was used during the development of BugTracker to assist with understanding the codebase, implementing features, debugging, and testing.
+
+### Development Activities Using Code0
+
+**1. Project Structure and Feature Development**
+
+- Used Code0 to inspect the existing project structure and plan the implementation of BugTracker features.
+- Independently reviewed the generated and modified React components and Express routes.
+- Outcome: Established a structured frontend and backend implementation.
+
+**2. Bug Comments and Discussion**
+
+- Used Code0 to implement the comment model, controller, API routes, and discussion interface.
+- Independently tested comment submission and persistence.
+- Outcome: Authenticated users can add and view comments on bugs.
+
+**3. Input Validation and Error Handling**
+
+- Used Code0 to identify and fix validation issues involving empty and whitespace-only bug titles and descriptions.
+- Independently tested invalid and valid inputs.
+- Outcome: Improved frontend and backend validation.
+
+**4. Activity History Implementation**
+
+- Used Code0 to implement activity tracking for bug creation, updates, status, priority, and assignment changes.
+- Independently reviewed the activity records and tested the history functionality.
+- Outcome: Bug changes are recorded with the authenticated user's information and timestamps.
+
+**5. Testing and Debugging**
+
+- Used Code0 to identify issues, update backend tests, and verify the implementation.
+- Independently ran the Activity History test suite, which reported 7 passing tests, and performed backend syntax checks.
+- Outcome: Improved reliability and verified the activity tracking logic.
+
+Code0 assisted with development, but the implementation was reviewed and tested as part of the development process.
+
 ## Future Enhancements
 
 - File attachments for bug reports
