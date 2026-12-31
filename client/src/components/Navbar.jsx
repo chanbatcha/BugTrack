@@ -27,6 +27,7 @@ export default function Navbar({ onMenu }) {
       <button className="icon-button menu-button" onClick={onMenu} aria-label="Open navigation">
         <Menu size={22} />
       </button>
+      <strong className="topbar-brand">BugTracker</strong>
       <form className="topbar-search" onSubmit={submitSearch}>
         <Search size={18} />
         <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search bugs..." aria-label="Search bugs" />

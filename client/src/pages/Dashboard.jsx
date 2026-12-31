@@ -28,7 +28,7 @@ export default function Dashboard() {
   return (
     <div>
       <div className="page-header">
-        <div><h1>Dashboard</h1><p>Overview of your bug tracking workspace</p></div>
+        <div><h1>Dashboard</h1><p>Overview of your BugTracker workspace</p></div>
         <Link className="primary-button" to="/create-bug"><Plus size={18} /> Quick Create</Link>
       </div>
       <div className="stat-grid">

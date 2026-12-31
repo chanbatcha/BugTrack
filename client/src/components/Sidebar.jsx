@@ -17,7 +17,7 @@ export default function Sidebar({ open, onClose }) {
       <aside className={`sidebar ${open ? 'sidebar-open' : ''}`}>
         <div className="sidebar-brand">
           <span className="brand-mark"><Bug size={21} /></span>
-          <strong>BugTrack</strong>
+          <strong>BugTracker</strong>
           <button className="icon-button sidebar-close" onClick={onClose} aria-label="Close navigation"><X size={20} /></button>
         </div>
         <nav>

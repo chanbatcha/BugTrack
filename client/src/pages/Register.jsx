@@ -31,7 +31,7 @@ export default function Register() {
   return (
     <div className="auth-page">
       <div className="auth-panel auth-panel-wide">
-        <div className="auth-brand"><span className="brand-mark"><Bug size={24} /></span><strong>BugTrack</strong></div>
+        <div className="auth-brand"><span className="brand-mark"><Bug size={24} /></span><strong>BugTracker</strong></div>
         <h1>Create your account</h1>
         <p>Join your team and start tracking issues.</p>
         {error && <div className="alert alert-error">{error}</div>}

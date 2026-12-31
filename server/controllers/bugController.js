@@ -1,9 +1,14 @@
 import mongoose from 'mongoose';
 import Bug from '../models/Bug.js';
 import User from '../models/User.js';
+import { recordActivity } from './activityController.js';
 
 function isValidId(id) {
   return mongoose.Types.ObjectId.isValid(id);
+}
+
+function hasMeaningfulText(value) {
+  return typeof value === 'string' && value.replace(/[\'"]/g, '').trim().length > 0;
 }
 
 const bugPopulate = [
@@ -13,10 +18,11 @@ const bugPopulate = [
 
 export async function createBug(req, res) {
   try {
-    const { title, description, priority, category, assignedTo, dueDate } = req.body;
-    if (!title?.trim() || !description?.trim()) {
-      return res.status(400).json({ message: 'Title and description are required' });
-    }
+    const { priority, category, assignedTo, dueDate } = req.body || {};
+    const title = typeof req.body?.title === 'string' ? req.body.title.trim() : '';
+    const description = typeof req.body?.description === 'string' ? req.body.description.trim() : '';
+    if (!hasMeaningfulText(title)) return res.status(400).json({ message: 'Bug name must contain text, not only spaces or quotation marks.' });
+    if (!hasMeaningfulText(description)) return res.status(400).json({ message: 'Description must contain text, not only spaces or quotation marks.' });
     if (assignedTo && !isValidId(assignedTo)) return res.status(400).json({ message: 'Invalid assigned developer ID' });
     if (assignedTo) {
       const developer = await User.findById(assignedTo);
@@ -25,6 +31,12 @@ export async function createBug(req, res) {
     const bug = await Bug.create({
       title: title.trim(), description: description.trim(), priority, category,
       assignedTo: assignedTo || null, dueDate: dueDate || null, reportedBy: req.user._id
+    });
+    await recordActivity({
+      bug: bug._id,
+      user: req.user._id,
+      actionType: 'bug_created',
+      description: 'Bug created'
     });
     const populated = await Bug.findById(bug._id).populate(bugPopulate);
     res.status(201).json({ message: 'Bug created successfully', bug: populated });
@@ -72,20 +84,66 @@ export async function updateBug(req, res) {
       String(bug.reportedBy) === String(req.user._id);
     if (!canUpdate) return res.status(403).json({ message: 'You do not have permission to update this bug' });
 
+    const body = req.body && typeof req.body === 'object' ? req.body : {};
     const allowed = ['title', 'description', 'priority', 'status', 'category', 'assignedTo', 'dueDate'];
+    const activityEvents = [];
     for (const key of allowed) {
-      if (Object.prototype.hasOwnProperty.call(req.body, key)) {
+      if (Object.prototype.hasOwnProperty.call(body, key)) {
+        if (key === 'title' || key === 'description' || key === 'category') {
+          const value = typeof body[key] === 'string' ? body[key].trim() : body[key];
+          if ((key === 'title' || key === 'description') && !hasMeaningfulText(value)) {
+            const field = key === 'title' ? 'Bug name' : 'Description';
+            return res.status(400).json({ message: `${field} must contain text, not only spaces or quotation marks.` });
+          }
+          const previousValue = bug[key] ?? '';
+          const nextValue = value ?? '';
+          if (String(previousValue) !== String(nextValue)) {
+            const labels = { title: 'Title', description: 'Description', category: 'Category' };
+            activityEvents.push({
+              actionType: `${key}_changed`,
+              description: `${labels[key]} changed from "${previousValue}" to "${nextValue}"`
+            });
+          }
+          bug[key] = value;
+          continue;
+        }
+        if (key === 'status' || key === 'priority') {
+          const value = body[key] === '' ? null : body[key];
+          if (value !== bug[key]) {
+            const label = key === 'status' ? 'Status' : 'Priority';
+            activityEvents.push({
+              actionType: key === 'status' ? 'status_changed' : 'priority_changed',
+              description: `${label} changed from ${bug[key]} to ${value}`
+            });
+          }
+          bug[key] = value;
+          continue;
+        }
         if (key === 'assignedTo') {
-          if (req.body[key] && !isValidId(req.body[key])) return res.status(400).json({ message: 'Invalid assigned developer ID' });
-          if (req.body[key]) {
-            const user = await User.findById(req.body[key]);
-            if (!user) return res.status(400).json({ message: 'Assigned user not found' });
+          const previousAssignee = bug.assignedTo ? String(bug.assignedTo) : null;
+          let assignedUser = null;
+          if (body[key] && !isValidId(body[key])) return res.status(400).json({ message: 'Invalid assigned developer ID' });
+          if (body[key]) {
+            assignedUser = await User.findById(body[key]);
+            if (!assignedUser) return res.status(400).json({ message: 'Assigned user not found' });
+          }
+          const nextAssignee = body[key] ? String(body[key]) : null;
+          if (previousAssignee && !nextAssignee) {
+            activityEvents.push({ actionType: 'unassigned', description: 'Bug unassigned' });
+          } else if (nextAssignee && nextAssignee !== previousAssignee) {
+            activityEvents.push({
+              actionType: previousAssignee ? 'reassigned' : 'assigned',
+              description: `${previousAssignee ? 'Bug reassigned' : 'Bug assigned'} to ${assignedUser.name}`
+            });
           }
         }
-        bug[key] = req.body[key] === '' ? null : req.body[key];
+        bug[key] = body[key] === '' ? null : body[key];
       }
     }
     await bug.save();
+    for (const activity of activityEvents) {
+      await recordActivity({ bug: bug._id, user: req.user._id, ...activity });
+    }
     const populated = await Bug.findById(bug._id).populate(bugPopulate);
     res.json({ message: 'Bug updated successfully', bug: populated });
   } catch (error) {

@@ -2,6 +2,10 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../services/api';
 
+function hasMeaningfulText(value) {
+  return value.replace(/['"]/g, '').trim().length > 0;
+}
+
 export default function CreateBug() {
   const [form, setForm] = useState({ title: '', description: '', priority: 'Medium', category: 'General', assignedTo: '', dueDate: '' });
   const [users, setUsers] = useState([]);
@@ -19,9 +23,20 @@ export default function CreateBug() {
   async function submit(event) {
     event.preventDefault();
     setError('');
+    const title = form.title.trim();
+    const description = form.description.trim();
+    if (!hasMeaningfulText(title)) {
+      setError('Bug name must contain text, not only spaces or quotation marks.');
+      return;
+    }
+    if (!hasMeaningfulText(description)) {
+      setError('Description must contain text, not only spaces or quotation marks.');
+      return;
+    }
+
     setLoading(true);
     try {
-      const { data } = await api.post('/bugs', form);
+      const { data } = await api.post('/bugs', { ...form, title, description });
       setSuccess(data.message);
       setTimeout(() => navigate(`/bugs/${data.bug._id}`), 500);
     } catch (err) {

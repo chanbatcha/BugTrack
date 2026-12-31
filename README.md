@@ -1,6 +1,6 @@
-# BugTrack
+# BugTracker
 
-BugTrack is a MERN-stack bug tracking and issue management application. It provides authentication, role-based access, bug CRUD operations, filtering, dashboard statistics, and assigned-task management.
+BugTracker is a MERN-stack bug tracking and issue management application. It provides authentication, role-based access, bug CRUD operations, filtering, dashboard statistics, and assigned-task management.
 
 ## Features
 
@@ -12,6 +12,8 @@ BugTrack is a MERN-stack bug tracking and issue management application. It provi
 - Search and filtering by status, priority, category, and assignee
 - MongoDB-backed dashboard statistics
 - Personal assigned-task list
+- Bug comments and discussion
+- Activity history for bug creation, status and priority changes, and assignment updates
 - Responsive desktop, tablet, and mobile interface
 
 ## Technology Stack
@@ -88,7 +90,7 @@ npm install
 
 ## MongoDB Configuration
 
-BugTrack uses a local MongoDB database.
+BugTracker uses a local MongoDB database.
 
 ### Step 1: Start MongoDB
 
@@ -110,7 +112,7 @@ mongodb://127.0.0.1:27017
 ```
 
 3. Click Connect.
-4. Once connected, MongoDB Compass can be used to view and manage your BugTrack database.
+4. Once connected, MongoDB Compass can be used to view and manage your BugTracker data.
 
 The application uses the database named `bugtrack`. Its collections are created automatically when application data is inserted.
 
@@ -161,7 +163,7 @@ All seeded users use the password `Password123!`.
 
 ## Running the Application in VS Code
 
-Make sure the local MongoDB server is running before starting BugTrack.
+Make sure the local MongoDB server is running before starting BugTracker.
 
 ### Start the Backend
 
@@ -183,7 +185,7 @@ npm run dev
 
 Frontend URL: http://localhost:5173
 
-Open the frontend URL in your browser to access BugTrack.
+Open the frontend URL in your browser to access BugTracker.
 
 Both frontend and backend terminals should remain running while using the application.
 
@@ -200,6 +202,9 @@ Both frontend and backend terminals should remain running while using the applic
 | GET    | `/api/bugs/stats`    | Dashboard statistics               |
 | GET    | `/api/bugs/my-tasks` | Tasks assigned to the current user |
 | GET    | `/api/bugs/:id`      | Get bug details                    |
+| GET    | `/api/bugs/:id/activity` | Get authenticated bug activity history |
+| GET    | `/api/bugs/:id/comments` | Get comments for a bug (authenticated) |
+| POST   | `/api/bugs/:id/comments` | Add a comment to a bug (authenticated) |
 | PUT    | `/api/bugs/:id`      | Update a bug                       |
 | DELETE | `/api/bugs/:id`      | Delete a bug (Admin only)          |
 
