@@ -1,0 +1,10 @@
+{
+  "name": "bugtrack",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix client run dev",
+    "server": "npm --prefix server run server",
+    "install-all": "npm install && npm --prefix client install && npm --prefix server install"
+  }
+}
+
