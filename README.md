@@ -1,6 +1,6 @@
 # BugTrack
 
-BugTrack is a complete MERN-stack bug tracking and issue management application. It provides authentication, role-based access, bug CRUD operations, filtering, dashboard statistics, and assigned-task management.
+BugTrack is a MERN-stack bug tracking and issue management application. It provides authentication, role-based access, bug CRUD operations, filtering, dashboard statistics, and assigned-task management.
 
 ## Features
 
@@ -14,16 +14,16 @@ BugTrack is a complete MERN-stack bug tracking and issue management application.
 - Personal assigned-task list
 - Responsive desktop, tablet, and mobile interface
 
-## Technology stack
+## Technology Stack
 
 - React, Vite, React Router, Axios, Context API
-- Tailwind-compatible CSS design implementation (custom responsive CSS)
-- Node.js and Express
+- Custom responsive CSS
+- Node.js and Express.js
 - MongoDB and Mongoose
 - JWT and bcryptjs
 - Lucide React
 
-## Project structure
+## Project Structure
 
 ```text
 BugTrack/
@@ -54,55 +54,90 @@ BugTrack/
 
 ## Prerequisites
 
+Before running the application, install:
+
 - Node.js 18 or newer
 - npm
-- Local MongoDB, or a MongoDB Atlas account and connection string
+- MongoDB Community Server
+- MongoDB Compass
 
 ## Installation
 
-Open a terminal in the root `BugTrack` folder:
+Clone the repository:
+
+```bash
+git clone https://github.com/chanbatcha/BugTrack.git
+cd BugTrack
+```
+
+Install all dependencies from the root folder:
 
 ```bash
 npm run install-all
 ```
 
-Alternatively, install the folders separately:
+Alternatively, install dependencies separately:
 
 ```bash
 cd client
 npm install
+
 cd ../server
 npm install
 ```
 
-## MongoDB configuration
+## MongoDB Configuration
 
-For a local installation, MongoDB normally uses:
+BugTrack uses a local MongoDB database.
+
+### Step 1: Start MongoDB
+
+Make sure MongoDB Community Server is installed and running on your system.
+
+The default local MongoDB connection address is:
 
 ```text
-mongodb://127.0.0.1:27017/bugtrack
+mongodb://127.0.0.1:27017
 ```
+
+### Step 2: Connect using MongoDB Compass
+
+1. Open MongoDB Compass.
+2. Enter the following connection string:
+
+```text
+mongodb://127.0.0.1:27017
+```
+
+3. Click Connect.
+4. Once connected, MongoDB Compass can be used to view and manage your BugTrack database.
+
+The application uses the database named `bugtrack`. Its collections are created automatically when application data is inserted.
+
+### Step 3: Configure Backend Environment Variables
 
 Copy `server/.env.example` to `server/.env` and configure:
 
-```text
+```env
 PORT=5000
 MONGO_URI=mongodb://127.0.0.1:27017/bugtrack
 JWT_SECRET=replace_with_a_long_random_secret
 CLIENT_URL=http://localhost:5173
 ```
 
-For Atlas, replace `MONGO_URI` with the connection string supplied by Atlas. The backend prints a clear success or configuration error when MongoDB is unavailable.
+### Step 4: Configure Frontend Environment Variables
 
-Copy `client/.env.example` to `client/.env`:
+Copy `client/.env.example` to `client/.env` and configure:
 
-```text
+```env
 VITE_API_URL=http://localhost:5000/api
 ```
 
-## Optional database seed
+Make sure both `.env` files are excluded from Git using `.gitignore`.
 
-From the root folder:
+## Optional Database Seed
+
+To insert sample users and bug records into the database, run this command from the root folder:
 
 ```bash
 npm --prefix server run seed
@@ -110,63 +145,73 @@ npm --prefix server run seed
 
 The seed script uses upsert behavior for users and only inserts sample bugs when the Bug collection is empty. It will not intentionally duplicate the sample records.
 
-## Sample login credentials
+## Sample Login Credentials
 
 All seeded users use the password `Password123!`.
 
-| Role | Email |
-|---|---|
-| Admin | admin@bugtrack.com |
-| Developer | alex@bugtrack.com |
-| Developer | sam@bugtrack.com |
-| Tester | taylor@bugtrack.com |
-| Tester | jordan@bugtrack.com |
+| Role      | Email               |
+| --------- | ------------------- |
+| Admin     | admin@bugtrack.com  |
+| Developer | alex@bugtrack.com   |
+| Developer | sam@bugtrack.com    |
+| Tester    | taylor@bugtrack.com |
+| Tester    | jordan@bugtrack.com |
 
-## Running in VS Code
+**Note:** Run the optional database seed command to create these demo accounts.
 
-Start the frontend in terminal 1 from the root `BugTrack` folder:
+## Running the Application in VS Code
 
-```bash
-npm run dev
-```
+Make sure the local MongoDB server is running before starting BugTrack.
 
-Frontend: http://localhost:5173
+### Start the Backend
 
-Start the backend in terminal 2 from the root `BugTrack` folder:
+Open the first terminal in the root `BugTrack` folder:
 
 ```bash
 npm run server
 ```
 
-Backend: http://localhost:5000
+Backend URL: http://localhost:5000
 
-MongoDB must be running and `server/.env` must contain a valid `MONGO_URI` before the backend starts.
+### Start the Frontend
 
-## API endpoints
+Open a second terminal in the root `BugTrack` folder:
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| POST | `/api/auth/register` | Register a user |
-| POST | `/api/auth/login` | Authenticate and receive a JWT |
-| GET | `/api/auth/me` | Get the current user |
-| GET | `/api/auth/users` | Get users for assignee lists |
-| POST | `/api/bugs` | Create a bug |
-| GET | `/api/bugs` | List and filter bugs |
-| GET | `/api/bugs/stats` | Dashboard statistics |
-| GET | `/api/bugs/my-tasks` | Tasks assigned to the current user |
-| GET | `/api/bugs/:id` | Get bug details |
-| PUT | `/api/bugs/:id` | Update a bug |
-| DELETE | `/api/bugs/:id` | Delete a bug (Admin only) |
+```bash
+npm run dev
+```
+
+Frontend URL: http://localhost:5173
+
+Open the frontend URL in your browser to access BugTrack.
+
+Both frontend and backend terminals should remain running while using the application.
+
+## API Endpoints
+
+| Method | Endpoint             | Purpose                            |
+| ------ | -------------------- | ---------------------------------- |
+| POST   | `/api/auth/register` | Register a user                    |
+| POST   | `/api/auth/login`    | Authenticate and receive a JWT     |
+| GET    | `/api/auth/me`       | Get the current user               |
+| GET    | `/api/auth/users`    | Get users for assignee lists       |
+| POST   | `/api/bugs`          | Create a bug                       |
+| GET    | `/api/bugs`          | List and filter bugs               |
+| GET    | `/api/bugs/stats`    | Dashboard statistics               |
+| GET    | `/api/bugs/my-tasks` | Tasks assigned to the current user |
+| GET    | `/api/bugs/:id`      | Get bug details                    |
+| PUT    | `/api/bugs/:id`      | Update a bug                       |
+| DELETE | `/api/bugs/:id`      | Delete a bug (Admin only)          |
 
 ## Screenshots
 
-Place application screenshots in `screenshots/` and add them here:
+Place application screenshots in the `screenshots/` folder:
 
-- Dashboard screenshot: `screenshots/dashboard.png`
-- Bug list screenshot: `screenshots/bugs.png`
-- Bug details screenshot: `screenshots/details.png`
+- Dashboard: `screenshots/dashboard.png`
+- Bug List: `screenshots/bugs.png`
+- Bug Details: `screenshots/details.png`
 
-## Future enhancements
+## Future Enhancements
 
 - Comments and attachments
 - Email notifications
