@@ -2,6 +2,28 @@
 
 BugTracker is a MERN-stack bug tracking and issue management application. It helps teams manage bugs, assign tasks, track progress, collaborate through comments, and monitor activity history.
 
+## Screenshots
+
+### 1. Login
+
+![BugTracker Login](screenshots/login.png)
+
+### 2. User Registration
+
+![BugTracker Registration](screenshots/register.png)
+
+### 3. Dashboard
+
+![BugTracker Dashboard](screenshots/dashboard.png)
+
+### 4. Bug Management
+
+![Bug Management](screenshots/bugmanagement.png)
+
+### 5. Activity History
+
+![BugTracker Activity History](screenshots/accounthistory.png)
+
 ## Features
 
 - JWT authentication and persistent login
@@ -65,6 +87,12 @@ BugTrack/
 │   ├── test/
 │   ├── server.js
 │   └── .env.example
+├── screenshots/
+│   ├── login.png
+│   ├── register.png
+│   ├── dashboard.png
+│   ├── bugmanagement.png
+│   └── accounthistory.png
 ├── package.json
 ├── .gitignore
 └── README.md
