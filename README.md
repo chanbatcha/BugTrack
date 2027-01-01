@@ -43,7 +43,7 @@ BugTracker is a MERN-stack bug tracking and issue management application. It hel
 
 ## Technology Stack
 
-**Frontend**
+### Frontend
 
 - React
 - Vite
@@ -53,7 +53,7 @@ BugTracker is a MERN-stack bug tracking and issue management application. It hel
 - Custom CSS
 - Lucide React
 
-**Backend**
+### Backend
 
 - Node.js
 - Express.js
@@ -88,11 +88,11 @@ BugTrack/
 │   ├── server.js
 │   └── .env.example
 ├── screenshots/
-│   ├── login.png
+│   ├── Login.png
 │   ├── register.png
 │   ├── dashboard.png
-│   ├── bugmanagement.png
-│   └── accounthistory.png
+│   ├── bugManagement.png
+│   └── accountHistory.png
 ├── package.json
 ├── .gitignore
 └── README.md
@@ -158,6 +158,8 @@ mongodb://127.0.0.1:27017
 3. Click Connect.
 
 The application uses a database named `bugtrack`. Collections are created automatically when application data is inserted.
+
+**Note:** MongoDB must be running locally for the application to connect to the database. The current configuration uses a local MongoDB instance rather than a cloud-hosted database.
 
 ### Step 3: Configure Backend Environment Variables
 
@@ -248,7 +250,7 @@ Both frontend and backend terminals should remain running while using the applic
 
 ## API Endpoints
 
-All bug endpoints require authentication unless otherwise specified.
+Authentication endpoints such as registration and login are publicly accessible. Bug management endpoints require authentication.
 
 | Method | Endpoint                 | Purpose                                |
 | ------ | ------------------------ | -------------------------------------- |
