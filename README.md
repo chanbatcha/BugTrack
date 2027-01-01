@@ -6,7 +6,7 @@ BugTracker is a MERN-stack bug tracking and issue management application. It hel
 
 ### 1. Login
 
-![BugTracker Login](screenshots/login.png)
+![BugTracker Login](screenshots/Login.png)
 
 ### 2. User Registration
 
@@ -18,11 +18,11 @@ BugTracker is a MERN-stack bug tracking and issue management application. It hel
 
 ### 4. Bug Management
 
-![Bug Management](screenshots/bugmanagement.png)
+![Bug Management](screenshots/bugManagement.png)
 
 ### 5. Activity History
 
-![BugTracker Activity History](screenshots/accounthistory.png)
+![BugTracker Activity History](screenshots/accountHistory.png)
 
 ## Features
 
